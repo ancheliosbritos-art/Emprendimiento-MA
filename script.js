@@ -167,6 +167,22 @@ document.querySelectorAll(".filter-button").forEach((button) => {
   });
 });
 
+document.querySelectorAll(".category-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const category = tab.dataset.category;
+    document.querySelectorAll(".category-tab").forEach((t) => {
+      const isActive = t === tab;
+      t.classList.toggle("is-active", isActive);
+      t.setAttribute("aria-selected", String(isActive));
+    });
+    document.querySelectorAll(".product-panel").forEach((panel) => {
+      const isActive = panel.dataset.category === category;
+      panel.classList.toggle("is-active", isActive);
+      panel.hidden = !isActive;
+    });
+  });
+});
+
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!contactForm.reportValidity()) return;

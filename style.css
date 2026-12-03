@@ -97,6 +97,16 @@ h1 em, h2 em { color: var(--wine); font-weight: 400; }
 .product-card .product-add:hover { color: var(--gold); }
 .product-card .product-instagram { margin-top: 10px; }
 .product-card .product-add:focus-visible, .cart-panel button:focus-visible, .cart-panel input:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+.product-categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; justify-content: center; }
+.category-tab { padding: 10px 16px; border: 1px solid rgba(99,62,67,.3); background: transparent; color: var(--wine); font-family: inherit; font-size: 13px; font-weight: 500; border-radius: 24px; cursor: pointer; transition: all .2s ease; white-space: nowrap; }
+.category-tab:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,.1); }
+.category-tab:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.category-tab.is-active { background: var(--wine); border-color: var(--wine); color: #fff; }
+.product-panel { display: none; }
+.product-panel.is-active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.product-image { width: 100%; height: 180px; object-fit: cover; border-radius: 12px 12px 0 0; margin-bottom: 12px; }
 .service-card + .service-card { border-left: 1px solid rgba(99,62,67,.2); }
 .service-index { color: var(--muted); font-size: 9px; letter-spacing: .1em; }
 .service-icon { position: absolute; top: 19px; right: 20px; color: var(--gold); font-size: 23px; }
